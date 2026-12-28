@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaxmat | BilimBattle</title>
+    <link rel="stylesheet" href="chess.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">🎓 BilimBattle</a>
+        <a href="index.html" class="back">← Bosh sahifa</a>
+    </header>
+
+    <main class="container">
+        <h1>♟️ Shaxmat maydoni</h1>
+        <p class="subtitle">Bilimingizni sinang va raqibingizni mag‘lub eting!</p>
+
+        <div class="game">
+            <div class="game-info">
+                <div class="player">
+                    <span>⚫ Qora o‘yinchi</span>
+                    <strong id="black-status">Kutmoqda</strong>
+                </div>
+
+                <div id="status" class="status">
+                    Oq o‘yinchi yuradi
+                </div>
+
+                <div class="player">
+                    <span>⚪ Oq o‘yinchi</span>
+                    <strong id="white-status">Navbat kutmoqda</strong>
+                </div>
+
+                <div id="board" class="board"></div>
+
+                <div class="controls">
+                    <button id="undo">↩ Orqaga</button>
+                    <button id="restart">🔄 Qayta boshlash</button>
+                </div>
+            </div>
+
+            <aside class="history">
+                <h2>📜 Yurishlar tarixi</h2>
+                <div id="moves">
+                    Hali yurish qilinmagan.
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script type="module" src="chess.js"></script>
+</body>
+</html>

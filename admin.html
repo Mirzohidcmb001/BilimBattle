@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin | BilimBattle</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+        <a href="index.html" class="admin-logo">🧠 Bilim<span>Battle</span></a>
+
+        <div class="admin-profile">
+            <div class="admin-avatar">👑</div>
+            <h3>Mirzohid</h3>
+            <span>SUPER ADMIN</span>
+        </div>
+
+        <nav class="admin-nav">
+            <button class="nav-item active" data-page="dashboard">📊 Dashboard</button>
+            <button class="nav-item" data-page="users">👥 Foydalanuvchilar</button>
+            <button class="nav-item" data-page="questions">📝 Savollar</button>
+            <button class="nav-item" data-page="categories">📚 Kategoriyalar</button>
+            <button class="nav-item" data-page="results">🏆 Natijalar</button>
+        </nav>
+
+        <a href="index.html" class="back-site">← Saytga qaytish</a>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-header">
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p>BilimBattle boshqaruv markazi</p>
+            </div>
+
+            <div class="admin-header-user">
+                <span>👑 Mirzohid</span>
+                <span class="online-dot"></span>
+            </div>
+        </header>
+
+        <section class="admin-page active" id="dashboard">
+
+            <div class="welcome-box">
+                <div>
+                    <span>SUPER ADMIN PANEL</span>
+                    <h2>Xush kelibsiz, Mirzohid! 👋</h2>
+                    <p>BilimBattle platformasini shu yerdan boshqarasiz.</p>
+                </div>
+                <div class="welcome-icon">👑</div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <p>Foydalanuvchilar</p>
+                    <h2 id="total-users">0</h2>
+                    <small>Ro‘yxatdan o‘tganlar</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <p>Savollar</p>
+                    <h2 id="total-questions">160</h2>
+                    <small>Savollar bazasi</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <p>Kategoriyalar</p>
+                    <h2 id="total-categories">8</h2>
+                    <small>Faol yo‘nalishlar</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🎮</div>
+                    <p>Bellashuvlar</p>
+                    <h2 id="total-games">0</h2>
+                    <small>O‘ynalgan o‘yinlar</small>
+                </div>
+
+            </div>
+
+            <div class="admin-card">
+                <div class="card-heading">
+                    <h2>Tezkor boshqaruv</h2>
+                </div>
+
+                <div class="quick-actions">
+                    <button data-open="questions">➕ Savol qo‘shish</button>
+                    <button data-open="users">👥 O‘yinchilarni ko‘rish</button>
+                    <button data-open="results">🏆 Natijalarni ko‘rish</button>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="card-heading">
+                    <h2>Admin ma'lumotlari</h2>
+                    <span class="super-badge">SUPER ADMIN</span>
+                </div>
+
+                <div class="admin-details">
+                    <p>Admin ismi: <strong>Mirzohid</strong></p>
+                    <p>Daraja: <strong>Super Admin</strong></p>
+                    <p>Platforma: <strong>BilimBattle</strong></p>
+                    <p>Ruxsat: <strong>Barcha boshqaruv funksiyalari</strong></p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="admin-page" id="users">
+
+            <div class="section-title">
+                <h2>Foydalanuvchilar</h2>
+                <p>Ro‘yxatdan o‘tgan o‘yinchilar.</p>
+            </div>
+
+            <div class="admin-card">
+                <input type="search" id="user-search" class="admin-search"
+                    placeholder="Foydalanuvchi qidirish...">
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ism</th>
+                                <th>Email</th>
+                                <th>Yosh</th>
+                                <th>Ochko</th>
+                                <th>O‘yinlar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="admin-page" id="questions">
+
+            <div class="section-title">
+                <h2>Savollarni boshqarish</h2>
+                <p>Yangi savollar qo‘shish va mavjud savollarni ko‘rish.</p>
+            </div>
+
+            <div class="admin-card">
+                <h3>Yangi savol qo‘shish</h3>
+
+                <form id="question-form" class="admin-form">
+
+                    <label>Kategoriya</label>
+                    <select id="question-category" required>
+                        <option value="it">IT va dasturlash</option>
+                        <option value="sport">Sport</option>
+                        <option value="math">Matematika</option>
+                        <option value="english">Ingliz tili</option>
+                        <option value="languages">Xorijiy tillar</option>
+                        <option value="science">Fan va tabiat</option>
+                        <option value="history">Tarix</option>
+                        <option value="logic">Mantiq</option>
+                    </select>
+
+                    <label>Savol matni</label>
+                    <textarea id="question-text" placeholder="Savolni kiriting..." required></textarea>
+
+                    <label>1-javob</label>
+                    <input id="answer-0" required>
+
+                    <label>2-javob</label>
+                    <input id="answer-1" required>
+
+                    <label>3-javob</label>
+                    <input id="answer-2" required>
+
+                    <label>4-javob</label>
+                    <input id="answer-3" required>
+
+                    <label>To‘g‘ri javob</label>
+                    <select id="correct-answer">
+                        <option value="0">1-javob</option>
+                        <option value="1">2-javob</option>
+                        <option value="2">3-javob</option>
+                        <option value="3">4-javob</option>
+                    </select>
+
+                    <label>Qiyinlik darajasi</label>
+                    <select id="question-level">
+                        <option value="easy">Oson</option>
+                        <option value="medium">O‘rta</option>
+                        <option value="hard">Qiyin</option>
+                    </select>
+
+                    <button type="submit" class="save-btn">➕ Savolni saqlash</button>
+
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <h3>Qo‘shilgan savollar</h3>
+                <div id="custom-questions"></div>
+            </div>
+
+        </section>
+
+        <section class="admin-page" id="categories">
+
+            <div class="section-title">
+                <h2>Kategoriyalar</h2>
+                <p>Platformadagi bilim yo‘nalishlari.</p>
+            </div>
+
+            <div class="admin-card">
+                <div id="category-list"></div>
+            </div>
+
+        </section>
+
+        <section class="admin-page" id="results">
+
+            <div class="section-title">
+                <h2>O‘yin natijalari</h2>
+                <p>O‘yinchilarning natijalari va statistikasi.</p>
+            </div>
+
+            <div class="admin-card">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>O‘yinchi</th>
+                                <th>Jami ochko</th>
+                                <th>O‘yinlar</th>
+                                <th>Oxirgi natija</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-table"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="questions.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>
